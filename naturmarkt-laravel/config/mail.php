@@ -20,6 +20,6 @@ return [
     ],
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'shop@example.com'),
-        'name' => env('MAIL_FROM_NAME', 'Naturmarkt'),
+        'name' => env('MAIL_FROM_NAME', 'Dein Naturladen'),
     ],
 ];

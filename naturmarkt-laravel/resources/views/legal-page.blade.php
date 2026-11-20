@@ -3,16 +3,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="{{ $title }} von Naturmarkt.">
-    <title>Naturmarkt | {{ $title }}</title>
+    <meta name="description" content="{{ $title }} von Dein Naturladen.">
+    <title>Dein Naturladen | {{ $title }}</title>
     <link rel="stylesheet" href="{{ asset('assets/fonts/fonts.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/site.css') }}">
 </head>
 <body>
 <header class="site-header">
-    <div class="announcement">Naturmarkt | Rechtliche Informationen</div>
+    <div class="announcement">Dein Naturladen | Rechtliche Informationen</div>
     <nav class="nav container" aria-label="Hauptnavigation">
-        <a class="brand" href="{{ route('home') }}"><img class="brand-logo" src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Naturmarkt"></a>
+        <a class="brand" href="{{ route('home') }}"><img class="brand-logo" src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Dein Naturladen"></a>
         <div class="nav-links"><a href="{{ route('home') }}#kategorien">Kategorien</a><a href="{{ route('contact') }}">Kontakt</a></div>
         <a class="cart-button" href="{{ route('cart') }}"><span>Warenkorb</span><strong id="cart-count">0</strong></a>
     </nav>

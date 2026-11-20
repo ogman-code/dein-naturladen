@@ -3,21 +3,21 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Naturmarkt - Kaufseite für Honig, Bienenprodukte, Salben, Sirup, Seifen und Kerzen.">
+    <meta name="description" content="Dein Naturladen - Kaufseite für Honig, Bienenprodukte, Salben, Sirup, Seifen und Kerzen.">
     <link rel="canonical" href="{{ route('home') }}">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Naturmarkt | Naturprodukte online kaufen">
+    <meta property="og:title" content="Dein Naturladen | Naturprodukte online kaufen">
     <meta property="og:description" content="Honig, Bienenprodukte und ausgewählte Naturwaren bequem online entdecken.">
     <meta property="og:url" content="{{ route('home') }}">
     <meta property="og:image" content="{{ asset('assets/images/hero-naturmarkt.png') }}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Naturmarkt | Naturprodukte online kaufen</title>
+    <title>Dein Naturladen | Naturprodukte online kaufen</title>
     <link rel="stylesheet" href="{{ asset('assets/fonts/fonts.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/site.css') }}">
     <script type="application/ld+json">{!! json_encode(['@context'=>'https://schema.org','@type'=>'OnlineStore','name'=>config('app.name'),'url'=>route('home'),'logo'=>asset('assets/images/naturmarkt-logo.svg'),'email'=>config('naturmarkt.legal.email')], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) !!}</script>
 </head>
 <body>
-<aside class="shop-intro" id="shop-intro" aria-label="Naturmarkt Produktvorschau" aria-modal="true" role="dialog">
+<aside class="shop-intro" id="shop-intro" aria-label="Dein Naturladen Produktvorschau" aria-modal="true" role="dialog">
     <div class="shop-intro-slides" aria-hidden="true">
         @foreach(array_slice($products, 0, 5) as $product)
             <figure class="shop-intro-slide" style="--intro-index: {{ $loop->index }}">
@@ -28,7 +28,7 @@
     </div>
     <div class="shop-intro-overlay"></div>
     <div class="shop-intro-content">
-        <img src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Naturmarkt">
+        <img src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Dein Naturladen">
         <span>Natürlich. Persönlich. Mit Sorgfalt.</span>
         <h1>Entdecke unsere Naturprodukte.</h1>
         <p>Honig, Bienenkraft, natürliche Pflege und liebevoll ausgewählte Produkte.</p>
@@ -41,7 +41,7 @@
     <a class="skip-link" href="#kategorien">Zum Sortiment springen</a>
     <div class="announcement">Kostenloser Versand ab 60 EUR | Versand nach DE, AT, NL und LU | Sichere Zahlung</div>
     <nav class="nav container" aria-label="Hauptnavigation">
-        <a class="brand" href="#start" aria-label="Naturmarkt Startseite"><img class="brand-logo" src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Naturmarkt"></a>
+        <a class="brand" href="#start" aria-label="Dein Naturladen Startseite"><img class="brand-logo" src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Dein Naturladen"></a>
         <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menü</button>
         <div class="nav-links" id="nav-links">
             <div class="nav-dropdown">
@@ -85,7 +85,7 @@
     <section class="hero-shop" id="start">
         <div class="container hero-shop-grid">
             <div class="hero-shop-copy">
-                <span class="eyebrow">Naturmarkt Online</span>
+                <span class="eyebrow">Dein Naturladen Online</span>
                 <h1>Naturprodukte mit Sorgfalt ausgewählt.</h1>
                 <p>Honig, Bienenkraft, natürliche Pflege und kleine Dinge, die Wärme in den Alltag bringen. Übersichtlich, liebevoll präsentiert und persönlich bearbeitet.</p>
                 <div class="hero-actions">
@@ -128,7 +128,7 @@
         </div>
     </section>
 
-    <section class="service-band" aria-label="Naturmarkt Service">
+    <section class="service-band" aria-label="Dein Naturladen Service">
         <div class="container service-band-grid">
             <span>Liebevoll verpackt</span>
             <span>Kostenloser Versand ab 60 EUR</span>
@@ -203,7 +203,7 @@
             <div class="values-copy">
                 <span class="eyebrow light">Unsere Naturprodukte</span>
                 <h2>Natürliche Auswahl für Genuss, Pflege und ein warmes Zuhause.</h2>
-                <p>Bei Naturmarkt findest du Produkte, die nah an der Natur bleiben: Honig, Propolis, Pflege mit Bienenwachs, handgemachte Seifen, Sirupe und Kerzen mit ruhigem, ehrlichem Charakter.</p>
+                <p>Bei Dein Naturladen findest du Produkte, die nah an der Natur bleiben: Honig, Propolis, Pflege mit Bienenwachs, handgemachte Seifen, Sirupe und Kerzen mit ruhigem, ehrlichem Charakter.</p>
             </div>
             <div class="value-list">
                 <article>
@@ -267,14 +267,14 @@
 
 <footer>
     <div class="container footer-grid">
-        <div><a class="brand footer-brand" href="#start" aria-label="Naturmarkt Startseite"><img class="brand-logo footer-logo" src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Naturmarkt"></a><p>Honig, Bienenprodukte, Pflege, Kerzen und Naturgeschenke mit Sorgfalt ausgewählt.</p></div>
+        <div><a class="brand footer-brand" href="#start" aria-label="Dein Naturladen Startseite"><img class="brand-logo footer-logo" src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Dein Naturladen"></a><p>Honig, Bienenprodukte, Pflege, Kerzen und Naturgeschenke mit Sorgfalt ausgewählt.</p></div>
         <div><strong>Shop</strong><a href="#kategorien">Kategorien</a><a href="{{ route('cart') }}">Warenkorb</a></div>
         <div><strong>Service</strong><a href="{{ route('contact') }}">Kontakt</a><a href="{{ route('shipping') }}">Versand</a><a href="{{ route('returns') }}">Widerrufsbelehrung</a><a class="withdraw-link" href="{{ route('withdrawal.form') }}">Vertrag widerrufen</a></div>
         <div><strong>Rechtliches</strong><a href="{{ route('imprint') }}">Impressum</a><a href="{{ route('privacy') }}">Datenschutz</a><a href="{{ route('terms') }}">AGB</a></div>
     </div>
     <div class="container footer-bottom">
         <span>Hinweis gemäß § 19 UStG: Es wird keine Umsatzsteuer berechnet.</span>
-        <span>&copy; {{ date('Y') }} Naturmarkt</span>
+        <span>&copy; {{ date('Y') }} Dein Naturladen</span>
     </div>
 </footer>
 <script src="{{ asset('assets/js/site.js') }}"></script>

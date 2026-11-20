@@ -3,9 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Bestelldaten bei Naturmarkt eintragen.">
+    <meta name="description" content="Bestelldaten bei Dein Naturladen eintragen.">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Naturmarkt | Kasse</title>
+    <title>Dein Naturladen | Kasse</title>
     <link rel="stylesheet" href="{{ asset('assets/fonts/fonts.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/site.css') }}">
 </head>
@@ -14,7 +14,7 @@
     <a class="skip-link" href="#kasse">Zur Kasse springen</a>
     <div class="announcement">Kasse | Lieferdaten eintragen | Bestellung absenden</div>
     <nav class="nav container" aria-label="Hauptnavigation">
-        <a class="brand" href="{{ route('home') }}" aria-label="Naturmarkt Startseite"><img class="brand-logo" src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Naturmarkt"></a>
+        <a class="brand" href="{{ route('home') }}" aria-label="Dein Naturladen Startseite"><img class="brand-logo" src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Dein Naturladen"></a>
         <div class="nav-links">
             <a href="{{ route('cart') }}">Zurück zum Warenkorb</a>
         </div>

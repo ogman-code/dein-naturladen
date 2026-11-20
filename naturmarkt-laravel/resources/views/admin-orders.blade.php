@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex,nofollow">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Naturmarkt | Bestellungen</title>
+    <title>Dein Naturladen | Bestellungen</title>
     <link rel="stylesheet" href="{{ asset('assets/fonts/fonts.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/site.css') }}">
 </head>
 <body class="admin-body">
 <header class="admin-header">
     <nav class="admin-nav container" aria-label="Admin-Navigation">
-        <a class="brand" href="{{ route('home') }}"><img class="brand-logo" src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Naturmarkt"></a>
+        <a class="brand" href="{{ route('home') }}"><img class="brand-logo" src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Dein Naturladen"></a>
         <div class="admin-nav-copy"><strong>Shop-Verwaltung</strong><span>Alles Wichtige auf einen Blick</span></div>
         <div class="admin-nav-links"><a class="active" href="{{ route('admin.orders') }}">Bestellungen</a><a href="{{ route('admin.products') }}">Produkte</a><a class="admin-shop-link" href="{{ route('home') }}">Shop ansehen ↗</a><form method="post" action="{{ route('owner.logout') }}">@csrf<button type="submit">Abmelden</button></form></div>
     </nav>

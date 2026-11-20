@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex,nofollow">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Naturmarkt | Besitzerzugang</title>
+    <title>Dein Naturladen | Besitzerzugang</title>
     <link rel="stylesheet" href="{{ asset('assets/fonts/fonts.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/site.css') }}">
 </head>
 <body class="owner-auth-body">
 <main class="owner-auth-shell">
     <section class="owner-auth-brand">
-        <a href="{{ route('home') }}"><img src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Naturmarkt"></a>
+        <a href="{{ route('home') }}"><img src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Dein Naturladen"></a>
         <div>
             <span class="admin-kicker">Besitzerbereich</span>
             <h1>{{ $ownerExists ? 'Willkommen zurück.' : 'Deinen Shop einrichten.' }}</h1>

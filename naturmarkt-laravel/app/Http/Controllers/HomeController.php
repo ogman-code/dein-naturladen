@@ -518,19 +518,19 @@ class HomeController extends Controller
         }
 
         try {
-            $summary = "Vielen Dank für deine Bestellung #{$orderId} bei Naturmarkt.\n\n"
+            $summary = "Vielen Dank für deine Bestellung #{$orderId} bei Dein Naturladen.\n\n"
                 ."Gesamt: ".number_format($totals['total'], 2, ',', '.')." EUR\n"
                 ."Zahlungsart: {$validated['payment_method']}\n\n"
                 ."Wir melden uns mit den nächsten Schritten.";
 
             Mail::raw($summary, fn ($message) => $message
                 ->to($validated['email'])
-                ->subject("Naturmarkt – Bestellung #{$orderId}"));
+                ->subject("Dein Naturladen – Bestellung #{$orderId}"));
 
             if ($adminEmail = env('SHOP_ADMIN_EMAIL')) {
                 Mail::raw("Neue Bestellung #{$orderId} von {$validated['name']}.", fn ($message) => $message
                     ->to($adminEmail)
-                    ->subject("Neue Naturmarkt-Bestellung #{$orderId}"));
+                    ->subject("Neue Bestellung bei Dein Naturladen #{$orderId}"));
             }
         } catch (\Throwable $exception) {
             Log::warning('Bestell-E-Mail konnte nicht versendet werden.', [
@@ -669,7 +669,7 @@ class HomeController extends Controller
             );
         }
         unset($category);
-        if(Schema::hasTable('custom_products')) foreach(DB::table('custom_products')->get() as $p) if(isset($categories[$p->category_key])) $categories[$p->category_key]['products'][]=['name'=>$p->name,'handle'=>$p->handle,'price'=>number_format($p->price,2,',','.').' EUR','badge'=>$categories[$p->category_key]['name'],'image'=>$p->image_url?:$categories[$p->category_key]['image'],'description'=>$p->description?:'Ausgewähltes Naturmarkt-Produkt.','ingredients'=>$p->ingredients,'weight_grams'=>$p->weight_grams];
+        if(Schema::hasTable('custom_products')) foreach(DB::table('custom_products')->get() as $p) if(isset($categories[$p->category_key])) $categories[$p->category_key]['products'][]=['name'=>$p->name,'handle'=>$p->handle,'price'=>number_format($p->price,2,',','.').' EUR','badge'=>$categories[$p->category_key]['name'],'image'=>$p->image_url?:$categories[$p->category_key]['image'],'description'=>$p->description?:'Ausgewähltes Produkt aus Dein Naturladen.','ingredients'=>$p->ingredients,'weight_grams'=>$p->weight_grams];
         return $this->catalogCache = $categories;
     }
 

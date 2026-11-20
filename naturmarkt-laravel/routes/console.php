@@ -20,7 +20,7 @@ Artisan::command('naturmarkt:backup', function () {
     $file = $directory.'/naturmarkt-'.now()->format('Y-m-d-His').'.json';
     File::put($file, json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
     $this->info("Backup erstellt: {$file}");
-})->purpose('Sichert Naturmarkt-Bestellungen und Einstellungen als JSON');
+})->purpose('Sichert Bestellungen von Dein Naturladen und Einstellungen als JSON');
 
 Schedule::command('naturmarkt:backup')->dailyAt('02:00')->withoutOverlapping();
 
@@ -140,7 +140,7 @@ Artisan::command('naturmarkt:import-product-facts {--dry-run}', function () {
         }
 
         try {
-            $response = Http::withUserAgent('Mozilla/5.0 Naturmarkt product data sync')
+            $response = Http::withUserAgent('Mozilla/5.0 Dein Naturladen product data sync')
                 ->timeout(20)
                 ->retry(3, 1000, throw: false)
                 ->get("https://www.dein-naturladen.de/products/{$product['handle']}");

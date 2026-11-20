@@ -3,9 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="{{ $category['name'] }} online kaufen bei Naturmarkt.">
+    <meta name="description" content="{{ $category['name'] }} online kaufen bei Dein Naturladen.">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Naturmarkt | {{ $category['name'] }}</title>
+    <title>Dein Naturladen | {{ $category['name'] }}</title>
     <link rel="stylesheet" href="{{ asset('assets/fonts/fonts.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/site.css') }}">
 </head>
@@ -14,7 +14,7 @@
     <a class="skip-link" href="#produkte">Zum Sortiment springen</a>
     <div class="announcement">Kostenloser Versand ab 60 EUR | {{ $category['name'] }} direkt aus dem Naturladen | Sichere Zahlung</div>
     <nav class="nav container" aria-label="Hauptnavigation">
-        <a class="brand" href="{{ route('home') }}" aria-label="Naturmarkt Startseite"><img class="brand-logo" src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Naturmarkt"></a>
+        <a class="brand" href="{{ route('home') }}" aria-label="Dein Naturladen Startseite"><img class="brand-logo" src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Dein Naturladen"></a>
         <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menü</button>
         <div class="nav-links" id="nav-links">
             <a href="{{ route('home') }}#kategorien">Kategorien</a>
@@ -123,14 +123,14 @@
 
 <footer>
     <div class="container footer-grid">
-        <div><a class="brand footer-brand" href="{{ route('home') }}" aria-label="Naturmarkt Startseite"><img class="brand-logo footer-logo" src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Naturmarkt"></a><p>Natürliche Produkte aus kleinen Manufakturen, professionell präsentiert für deinen Online-Verkauf.</p></div>
+        <div><a class="brand footer-brand" href="{{ route('home') }}" aria-label="Dein Naturladen Startseite"><img class="brand-logo footer-logo" src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Dein Naturladen"></a><p>Natürliche Produkte aus kleinen Manufakturen, professionell präsentiert für deinen Online-Verkauf.</p></div>
         <div><strong>Shop</strong><a href="{{ route('home') }}#kategorien">Kategorien</a><a href="#produkte">{{ $category['name'] }}</a></div>
         <div><strong>Service</strong><a href="{{ route('cart') }}">Warenkorb</a><a href="{{ route('shipping') }}">Versand</a><a href="{{ route('returns') }}">Widerrufsbelehrung</a><a class="withdraw-link" href="{{ route('withdrawal.form') }}">Vertrag widerrufen</a></div>
         <div><strong>Rechtliches</strong><a href="{{ route('imprint') }}">Impressum</a><a href="{{ route('privacy') }}">Datenschutz</a><a href="{{ route('terms') }}">AGB</a></div>
     </div>
     <div class="container footer-bottom">
         <span>Hinweis gemäß § 19 UStG: Es wird keine Umsatzsteuer berechnet.</span>
-        <span>© {{ date('Y') }} Naturmarkt</span>
+        <span>© {{ date('Y') }} Dein Naturladen</span>
     </div>
 </footer>
 <script src="{{ asset('assets/js/site.js') }}"></script>

@@ -20,7 +20,7 @@ class AdminBasicAuth
 
         if (! $valid) {
             return response('Anmeldung erforderlich.', 401, [
-                'WWW-Authenticate' => 'Basic realm="Naturmarkt Verwaltung", charset="UTF-8"',
+                'WWW-Authenticate' => 'Basic realm="Dein Naturladen Verwaltung", charset="UTF-8"',
             ]);
         }
 

@@ -81,7 +81,7 @@ class CustomerAuthController extends Controller
         abort_unless($record && hash_equals(sha1($record->email), (string) $request->query('hash')), 403);
         if (! $record->email_verified_at) {
             DB::table('customers')->where('id', $customer)->update(['email_verified_at' => now(), 'updated_at' => now()]);
-            $this->mail($record->email, 'Willkommen bei Naturmarkt', 'emails.customer-welcome', ['customer' => $record]);
+            $this->mail($record->email, 'Willkommen bei Dein Naturladen', 'emails.customer-welcome', ['customer' => $record]);
         }
         $request->session()->put('customer_id', $customer);
         return redirect()->route('customer.account')->with('success', 'E-Mail bestätigt – herzlich willkommen!');

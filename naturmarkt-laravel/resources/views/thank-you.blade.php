@@ -3,15 +3,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Danke für deine Bestellung bei Naturmarkt.">
-    <title>Naturmarkt | Danke</title>
+    <meta name="description" content="Danke für deine Bestellung bei Dein Naturladen.">
+    <title>Dein Naturladen | Danke</title>
     <link rel="stylesheet" href="{{ asset('assets/fonts/fonts.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/site.css') }}">
 </head>
 <body>
 <main class="thank-you-page">
     <section class="thank-you-panel">
-        <a class="brand" href="{{ route('home') }}" aria-label="Naturmarkt Startseite"><img class="brand-logo" src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Naturmarkt"></a>
+        <a class="brand" href="{{ route('home') }}" aria-label="Dein Naturladen Startseite"><img class="brand-logo" src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Dein Naturladen"></a>
         <span class="eyebrow">Bestellung erhalten</span>
         <h1>Danke für deine Bestellung.</h1>
         @if($order)

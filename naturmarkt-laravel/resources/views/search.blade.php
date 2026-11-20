@@ -3,17 +3,17 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Produkte im Naturmarkt durchsuchen.">
+    <meta name="description" content="Produkte im Naturladen durchsuchen.">
     <meta name="robots" content="noindex,follow">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Naturmarkt | Suche</title>
+    <title>Dein Naturladen | Suche</title>
     <link rel="stylesheet" href="{{ asset('assets/css/site.css') }}">
 </head>
 <body>
 <header class="site-header">
-    <div class="announcement">Naturmarkt Produktsuche</div>
+    <div class="announcement">Dein Naturladen Produktsuche</div>
     <nav class="nav container">
-        <a class="brand" href="{{ route('home') }}"><img class="brand-logo" src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Naturmarkt"></a>
+        <a class="brand" href="{{ route('home') }}"><img class="brand-logo" src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Dein Naturladen"></a>
         <form class="header-search" action="{{ route('search') }}" method="get">
             <input name="q" type="search" value="{{ $query }}" placeholder="Produkte suchen" autofocus>
             <button type="submit">Suchen</button>
