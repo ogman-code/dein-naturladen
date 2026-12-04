@@ -306,7 +306,7 @@ function renderCart() {
                     ${item.image ? `<img src="${item.image}" alt="${item.name}">` : ''}
                 </a>
                 <div class="checkout-summary-copy">
-                    <span>${item.category || 'Naturmarkt'}</span>
+                    <span>${item.category || 'Dein Naturladen'}</span>
                     <strong>${item.url ? `<a href="${item.url}">${item.name}</a>` : item.name}</strong>
                     <small>${item.quantity} x ${item.price}</small>
                 </div>
@@ -318,7 +318,7 @@ function renderCart() {
                     ${item.image ? `<img src="${item.image}" alt="${item.name}">` : ''}
                 </a>
                 <div>
-                    <span>${item.category || 'Naturmarkt'}</span>
+                    <span>${item.category || 'Dein Naturladen'}</span>
                     <strong>${item.url ? `<a href="${item.url}">${item.name}</a>` : item.name}</strong>
                     <small>${item.price} pro Stück</small>
                 </div>
@@ -366,7 +366,7 @@ document.querySelectorAll('.add-to-cart').forEach((button) => {
                 name: button.dataset.name,
                 price: button.dataset.price,
                 weight: Number(button.dataset.weight || shippingConfig.default_product_weight_grams || 500),
-                category: button.dataset.category || button.closest('.product-card')?.querySelector('.product-category')?.textContent?.trim() || 'Naturmarkt',
+                category: button.dataset.category || button.closest('.product-card')?.querySelector('.product-category')?.textContent?.trim() || 'Dein Naturladen',
                 image: button.dataset.image || '',
                 url: button.dataset.url || '',
                 quantity: 1,

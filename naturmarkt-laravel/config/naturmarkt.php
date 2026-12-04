@@ -35,7 +35,7 @@ return [
     'admin_email' => env('SHOP_ADMIN_EMAIL'),
 
     'legal' => [
-        'business_name' => env('LEGAL_BUSINESS_NAME', 'Naturmarkt'),
+        'business_name' => env('LEGAL_BUSINESS_NAME', 'Dein Naturladen'),
         'owner' => env('LEGAL_OWNER', '[Name ergänzen]'),
         'street' => env('LEGAL_STREET', '[Anschrift ergänzen]'),
         'city' => env('LEGAL_CITY', '[PLZ und Ort ergänzen]'),
