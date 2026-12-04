@@ -21,7 +21,7 @@
     <a class="skip-link" href="#produkt">Zum Produkt springen</a>
     <div class="announcement">Kostenloser Versand ab 60 EUR | Sichere Zahlung | Rückgabe 14 Tage</div>
     <nav class="nav container" aria-label="Hauptnavigation">
-        <a class="brand" href="{{ route('home') }}" aria-label="Dein Naturladen Startseite"><img class="brand-logo" src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Dein Naturladen"></a>
+        <a class="brand" href="{{ route('home') }}" aria-label="Dein Naturladen Startseite"><img class="brand-logo" src="{{ asset('assets/images/dein-naturladen-logo.svg') }}" alt="Dein Naturladen"></a>
         <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menü</button>
         <div class="nav-links" id="nav-links">
             <a href="{{ route('home') }}#kategorien">Kategorien</a>
@@ -147,7 +147,7 @@
 
 <footer>
     <div class="container footer-grid">
-        <div><a class="brand footer-brand" href="{{ route('home') }}" aria-label="Dein Naturladen Startseite"><img class="brand-logo footer-logo" src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Dein Naturladen"></a><p>Natürliche Produkte aus kleinen Manufakturen, professionell präsentiert für deinen Online-Verkauf.</p></div>
+        <div><a class="brand footer-brand" href="{{ route('home') }}" aria-label="Dein Naturladen Startseite"><img class="brand-logo footer-logo" src="{{ asset('assets/images/dein-naturladen-logo.svg') }}" alt="Dein Naturladen"></a><p>Natürliche Produkte aus kleinen Manufakturen, professionell präsentiert für deinen Online-Verkauf.</p></div>
         <div><strong>Shop</strong><a href="{{ route('home') }}#kategorien">Kategorien</a><a href="{{ $category['url'] }}">{{ $category['name'] }}</a></div>
         <div><strong>Service</strong><a href="{{ route('cart') }}">Warenkorb</a><a href="{{ route('shipping') }}">Versand</a><a href="{{ route('returns') }}">Widerrufsbelehrung</a><a class="withdraw-link" href="{{ route('withdrawal.form') }}">Vertrag widerrufen</a></div>
         <div><strong>Rechtliches</strong><a href="{{ route('imprint') }}">Impressum</a><a href="{{ route('privacy') }}">Datenschutz</a><a href="{{ route('terms') }}">AGB</a></div>

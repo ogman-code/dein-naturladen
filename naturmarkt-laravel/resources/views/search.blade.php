@@ -13,7 +13,7 @@
 <header class="site-header">
     <div class="announcement">Dein Naturladen Produktsuche</div>
     <nav class="nav container">
-        <a class="brand" href="{{ route('home') }}"><img class="brand-logo" src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Dein Naturladen"></a>
+        <a class="brand" href="{{ route('home') }}"><img class="brand-logo" src="{{ asset('assets/images/dein-naturladen-logo.svg') }}" alt="Dein Naturladen"></a>
         <form class="header-search" action="{{ route('search') }}" method="get">
             <input name="q" type="search" value="{{ $query }}" placeholder="Produkte suchen" autofocus>
             <button type="submit">Suchen</button>

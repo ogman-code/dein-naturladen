@@ -14,7 +14,7 @@
     <title>Dein Naturladen | Naturprodukte online kaufen</title>
     <link rel="stylesheet" href="{{ asset('assets/fonts/fonts.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/site.css') }}">
-    <script type="application/ld+json">{!! json_encode(['@context'=>'https://schema.org','@type'=>'OnlineStore','name'=>config('app.name'),'url'=>route('home'),'logo'=>asset('assets/images/naturmarkt-logo.svg'),'email'=>config('naturmarkt.legal.email')], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) !!}</script>
+    <script type="application/ld+json">{!! json_encode(['@context'=>'https://schema.org','@type'=>'OnlineStore','name'=>config('app.name'),'url'=>route('home'),'logo'=>asset('assets/images/dein-naturladen-logo.svg'),'email'=>config('naturmarkt.legal.email')], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) !!}</script>
 </head>
 <body>
 <aside class="shop-intro" id="shop-intro" aria-label="Dein Naturladen Produktvorschau" aria-modal="true" role="dialog">
@@ -28,7 +28,7 @@
     </div>
     <div class="shop-intro-overlay"></div>
     <div class="shop-intro-content">
-        <img src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Dein Naturladen">
+        <img src="{{ asset('assets/images/dein-naturladen-logo.svg') }}" alt="Dein Naturladen">
         <span>Natürlich. Persönlich. Mit Sorgfalt.</span>
         <h1>Entdecke unsere Naturprodukte.</h1>
         <p>Honig, Bienenkraft, natürliche Pflege und liebevoll ausgewählte Produkte.</p>
@@ -41,7 +41,7 @@
     <a class="skip-link" href="#kategorien">Zum Sortiment springen</a>
     <div class="announcement">Kostenloser Versand ab 60 EUR | Versand nach DE, AT, NL und LU | Sichere Zahlung</div>
     <nav class="nav container" aria-label="Hauptnavigation">
-        <a class="brand" href="#start" aria-label="Dein Naturladen Startseite"><img class="brand-logo" src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Dein Naturladen"></a>
+        <a class="brand" href="#start" aria-label="Dein Naturladen Startseite"><img class="brand-logo" src="{{ asset('assets/images/dein-naturladen-logo.svg') }}" alt="Dein Naturladen"></a>
         <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menü</button>
         <div class="nav-links" id="nav-links">
             <div class="nav-dropdown">
@@ -267,7 +267,7 @@
 
 <footer>
     <div class="container footer-grid">
-        <div><a class="brand footer-brand" href="#start" aria-label="Dein Naturladen Startseite"><img class="brand-logo footer-logo" src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Dein Naturladen"></a><p>Honig, Bienenprodukte, Pflege, Kerzen und Naturgeschenke mit Sorgfalt ausgewählt.</p></div>
+        <div><a class="brand footer-brand" href="#start" aria-label="Dein Naturladen Startseite"><img class="brand-logo footer-logo" src="{{ asset('assets/images/dein-naturladen-logo.svg') }}" alt="Dein Naturladen"></a><p>Honig, Bienenprodukte, Pflege, Kerzen und Naturgeschenke mit Sorgfalt ausgewählt.</p></div>
         <div><strong>Shop</strong><a href="#kategorien">Kategorien</a><a href="{{ route('cart') }}">Warenkorb</a></div>
         <div><strong>Service</strong><a href="{{ route('contact') }}">Kontakt</a><a href="{{ route('shipping') }}">Versand</a><a href="{{ route('returns') }}">Widerrufsbelehrung</a><a class="withdraw-link" href="{{ route('withdrawal.form') }}">Vertrag widerrufen</a></div>
         <div><strong>Rechtliches</strong><a href="{{ route('imprint') }}">Impressum</a><a href="{{ route('privacy') }}">Datenschutz</a><a href="{{ route('terms') }}">AGB</a></div>

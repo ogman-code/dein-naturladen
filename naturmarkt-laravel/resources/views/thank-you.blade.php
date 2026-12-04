@@ -11,7 +11,7 @@
 <body>
 <main class="thank-you-page">
     <section class="thank-you-panel">
-        <a class="brand" href="{{ route('home') }}" aria-label="Dein Naturladen Startseite"><img class="brand-logo" src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Dein Naturladen"></a>
+        <a class="brand" href="{{ route('home') }}" aria-label="Dein Naturladen Startseite"><img class="brand-logo" src="{{ asset('assets/images/dein-naturladen-logo.svg') }}" alt="Dein Naturladen"></a>
         <span class="eyebrow">Bestellung erhalten</span>
         <h1>Danke für deine Bestellung.</h1>
         @if($order)

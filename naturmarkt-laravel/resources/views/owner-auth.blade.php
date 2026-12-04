@@ -12,7 +12,7 @@
 <body class="owner-auth-body">
 <main class="owner-auth-shell">
     <section class="owner-auth-brand">
-        <a href="{{ route('home') }}"><img src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Dein Naturladen"></a>
+        <a href="{{ route('home') }}"><img src="{{ asset('assets/images/dein-naturladen-logo.svg') }}" alt="Dein Naturladen"></a>
         <div>
             <span class="admin-kicker">Besitzerbereich</span>
             <h1>{{ $ownerExists ? 'Willkommen zurück.' : 'Deinen Shop einrichten.' }}</h1>

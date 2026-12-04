@@ -14,7 +14,7 @@
     <a class="skip-link" href="#kasse">Zur Kasse springen</a>
     <div class="announcement">Kasse | Lieferdaten eintragen | Bestellung absenden</div>
     <nav class="nav container" aria-label="Hauptnavigation">
-        <a class="brand" href="{{ route('home') }}" aria-label="Dein Naturladen Startseite"><img class="brand-logo" src="{{ asset('assets/images/naturmarkt-logo.svg') }}" alt="Dein Naturladen"></a>
+        <a class="brand" href="{{ route('home') }}" aria-label="Dein Naturladen Startseite"><img class="brand-logo" src="{{ asset('assets/images/dein-naturladen-logo.svg') }}" alt="Dein Naturladen"></a>
         <div class="nav-links">
             <a href="{{ route('cart') }}">Zurück zum Warenkorb</a>
         </div>
