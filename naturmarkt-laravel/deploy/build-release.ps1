@@ -35,24 +35,11 @@ try {
 } finally { Pop-Location; $ErrorActionPreference = 'Stop' }
 
 Write-Host 'Packe ZIP...'
-if (Test-Path $zip) { Remove-Item -Force $zip }
-# tar.exe erzeugt ZIPs mit "/" als Pfadtrenner (Compress-Archive in PS 5.1 nicht - das bricht auf Linux-Servern)
-tar.exe -a -c -f $zip -C $stage .
+# Python packt mit "/" als Trenner und Linux-Rechten 644/755 und prueft das ZIP danach.
+# (tar.exe setzt 666/777; nachtraegliches Umschreiben per .NET erzeugt ZIPs, die unzip auf dem Server ablehnt.)
+if (-not (Get-Command python -ErrorAction SilentlyContinue)) { throw 'Python wird zum Packen benoetigt.' }
+python (Join-Path $PSScriptRoot 'make-zip.py') $stage $zip
 if ($LASTEXITCODE -ne 0) { throw 'ZIP konnte nicht erstellt werden.' }
-
-# tar.exe speichert unter Windows 666/777 (fuer alle beschreibbar); der Server uebernimmt das beim Entpacken.
-# Daher Unix-Rechte im ZIP setzen: Ordner 755, Dateien 644, artisan 755.
-Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
-$archive = [System.IO.Compression.ZipFile]::Open($zip, [System.IO.Compression.ZipArchiveMode]::Update)
-try {
-    foreach ($entry in $archive.Entries) {
-        $name = $entry.FullName.TrimStart('.', '/')
-        if ($entry.FullName.EndsWith('/')) { $mode = 0x41ED }   # Ordner 040755
-        elseif ($name -eq 'artisan') { $mode = 0x81ED }        # 0100755
-        else { $mode = 0x81A4 }                                # 0100644
-        $entry.ExternalAttributes = $mode -shl 16
-    }
-} finally { $archive.Dispose() }
 
 $size = '{0:N1}' -f ((Get-Item $zip).Length / 1MB)
 Write-Host ""
