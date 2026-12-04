@@ -208,9 +208,14 @@ class HomeController extends Controller
 
     public function thankYou(): View
     {
+        $order = session('completed_order');
+        if ($order) {
+            $order['payment_status'] = DB::table('checkout_requests')->where('id', $order['id'])->value('payment_status');
+        }
+
         return view('thank-you', [
             'categories' => $this->homeCategories(),
-            'order' => session('completed_order'),
+            'order' => $order,
         ]);
     }
 
@@ -283,7 +288,7 @@ class HomeController extends Controller
             ['title' => 'Cookies und Speicherung im Browser', 'text' => "Wir verwenden ausschließlich technisch notwendige Speichertechniken:\n\n– Sitzungs-Cookie: hält deine Anmeldung und Sicherheitsmerkmale (z. B. Schutz vor gefälschten Formularanfragen) während deines Besuchs aufrecht. Es wird nach spätestens zwei Stunden Inaktivität bzw. beim Abmelden ungültig.\n– Lokaler Speicher deines Browsers (Local Storage): speichert deinen Warenkorb, deine Auswahl im Hinweisbanner und die zuletzt angesehenen Produkte. Diese Daten verbleiben auf deinem Gerät und werden erst an uns übertragen, wenn du eine Bestellung absendest.\n– Sitzungsspeicher (Session Storage): merkt sich, ob das Begrüßungsfenster bereits angezeigt wurde.\n\nRechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG, da diese Speicherung für den von dir gewünschten Dienst unbedingt erforderlich ist, sowie Art. 6 Abs. 1 lit. b bzw. f DSGVO. Du kannst gespeicherte Daten jederzeit in deinem Browser löschen."],
             ['title' => 'Bestellungen', 'text' => "Wenn du bei uns bestellst, verarbeiten wir die dafür nötigen Daten: Name, Liefer- und ggf. Rechnungsanschrift, E-Mail-Adresse, optional Telefonnummer, bestellte Waren, Zahlungsart und Bestellhinweise. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung).\n\nNach vollständiger Abwicklung bewahren wir Bestell- und Rechnungsdaten nur so lange auf, wie es handels- und steuerrechtliche Aufbewahrungspflichten vorschreiben (in der Regel acht bis zehn Jahre, Art. 6 Abs. 1 lit. c DSGVO in Verbindung mit § 147 AO und § 257 HGB). Danach werden sie gelöscht."],
             ['title' => 'Kundenkonto', 'text' => 'Du kannst freiwillig ein Kundenkonto anlegen. Dabei speichern wir deinen Namen, deine E-Mail-Adresse, ein verschlüsseltes Passwort, optional Telefonnummer und Lieferadressen, deine Bestellungen sowie deine Wunschliste. Zur Bestätigung deiner E-Mail-Adresse senden wir dir einen Link. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Du kannst dein Konto jederzeit selbst in deinem Kundenkonto löschen; gesetzliche Aufbewahrungspflichten für Bestelldaten bleiben davon unberührt.'],
-            ['title' => 'Zahlung', 'text' => "Bei Zahlung per Überweisung (Vorkasse) verarbeiten wir die Angaben aus deiner Überweisung (Name, Betrag, Verwendungszweck) zur Zuordnung der Zahlung.\n\nWählst du PayPal, erhältst du von uns einen Zahlungslink. Die Zahlung wird dann von der PayPal (Europe) S.à r.l. et Cie, S.C.A., 22–24 Boulevard Royal, L-2449 Luxemburg, abgewickelt; dabei gelten zusätzlich die Datenschutzbestimmungen von PayPal. Wir übermitteln an PayPal nur die für die Zahlung erforderlichen Daten (z. B. Betrag, Bestellnummer, E-Mail-Adresse).\n\nRechtsgrundlage ist jeweils Art. 6 Abs. 1 lit. b DSGVO."],
+            ['title' => 'Zahlung', 'text' => "Bei Zahlung per Überweisung (Vorkasse) verarbeiten wir die Angaben aus deiner Überweisung (Name, Betrag, Verwendungszweck) zur Zuordnung der Zahlung.\n\nWählst du PayPal, erhältst du von uns einen Zahlungslink. Die Zahlung wird dann von der PayPal (Europe) S.à r.l. et Cie, S.C.A., 22–24 Boulevard Royal, L-2449 Luxemburg, abgewickelt; dabei gelten zusätzlich die Datenschutzbestimmungen von PayPal. Wir übermitteln an PayPal nur die für die Zahlung erforderlichen Daten (z. B. Betrag, Bestellnummer, E-Mail-Adresse).\n\nWählst du Kreditkarte, Apple Pay oder Google Pay, leiten wir dich auf eine Bezahlseite von Stripe weiter. Die Zahlung wird von der Stripe Payments Europe, Limited, 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, D02 H210, Irland, abgewickelt. Deine Zahlungsdaten (z. B. Kartennummer) gibst du direkt bei Stripe ein; wir erhalten sie nicht. Wir übermitteln an Stripe Betrag, Bestellnummer, die bestellten Artikel und deine E-Mail-Adresse. Stripe verarbeitet die Daten auch zur Betrugsprävention und kann sie dabei an Stripe, Inc. in den USA übermitteln; Grundlage dafür sind die Standardvertragsklauseln der EU-Kommission bzw. das EU-US Data Privacy Framework. Es gelten zusätzlich die Datenschutzbestimmungen von Stripe (stripe.com/de/privacy).\n\nRechtsgrundlage ist jeweils Art. 6 Abs. 1 lit. b DSGVO."],
             ['title' => 'Versand', 'text' => 'Zur Zustellung deiner Bestellung geben wir deinen Namen und deine Lieferanschrift an das von uns beauftragte Versandunternehmen weiter. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Deine E-Mail-Adresse oder Telefonnummer geben wir nur mit deiner ausdrücklichen Einwilligung an das Versandunternehmen weiter (z. B. für Zustellbenachrichtigungen).'],
             ['title' => 'E-Mail-Versand und Kontakt', 'text' => 'Bestell-, Konto- und Servicenachrichten versenden wir über den E-Mail-Server unseres Hosters netcup in Deutschland. Wenn du uns per E-Mail oder Telefon kontaktierst, verarbeiten wir deine Angaben zur Bearbeitung deiner Anfrage (Art. 6 Abs. 1 lit. b DSGVO bei vertragsbezogenen Anfragen, sonst Art. 6 Abs. 1 lit. f DSGVO). Wir löschen die Anfrage, sobald sie erledigt ist und keine Aufbewahrungspflichten bestehen.'],
             ['title' => 'Widerruf über die Widerrufsfunktion', 'text' => 'Wenn du einen Vertrag über unsere Funktion „Vertrag widerrufen“ widerrufst, speichern wir deinen Namen, die Angaben zur Bestellung, deine E-Mail-Adresse sowie Datum und Uhrzeit des Eingangs und senden dir eine Eingangsbestätigung. Rechtsgrundlage ist Art. 6 Abs. 1 lit. c DSGVO in Verbindung mit § 356a BGB sowie Art. 6 Abs. 1 lit. b DSGVO für die Rückabwicklung.'],
@@ -517,18 +522,67 @@ class HomeController extends Controller
             if ($customerId) DB::table('coupon_customer')->insertOrIgnore(['coupon_id'=>$totals['coupon_id'],'customer_id'=>$customerId,'created_at'=>now(),'updated_at'=>now()]);
         }
 
+        $completed = [
+            'id' => $orderId,
+            'total' => $totals['total'],
+            'email' => $validated['email'],
+            'payment_method' => $validated['payment_method'],
+        ];
+
+        // Kartenzahlung: erst zur Stripe-Bezahlseite; Bestaetigung geht raus, sobald Stripe die Zahlung meldet.
+        if ($validated['payment_method'] === 'Kreditkarte') {
+            try {
+                $paymentUrl = StripeController::createCheckoutSession(DB::table('checkout_requests')->find($orderId));
+            } catch (\Throwable $exception) {
+                Log::error('Stripe-Bezahlseite konnte nicht erstellt werden.', ['order_id' => $orderId, 'error' => $exception->getMessage()]);
+                StripeController::cancelOrder($orderId);
+
+                return response()->json(['message' => 'Die Kartenzahlung ist gerade nicht erreichbar. Bitte versuche es gleich noch einmal oder wähle Überweisung.'], 503);
+            }
+
+            session(['completed_order' => $completed]);
+
+            return response()->json([
+                'redirect' => $paymentUrl,
+                'message' => 'Du wirst zur sicheren Bezahlseite weitergeleitet …',
+            ]);
+        }
+
+        self::sendOrderEmails($orderId);
+
+        session(['completed_order' => $completed]);
+
+        return response()->json([
+            'redirect' => route('checkout.thank-you'),
+            'message' => "Danke! Deine Bestellung #{$orderId} wurde gespeichert.",
+        ]);
+    }
+
+    /** Bestellbestaetigung an Kundschaft und Hinweis an den Shop. Fehler beim Versand brechen nichts ab. */
+    public static function sendOrderEmails(int $orderId, ?string $adminNote = null): void
+    {
+        $order = DB::table('checkout_requests')->find($orderId);
+        if (! $order) {
+            return;
+        }
+
+        $paymentMethod = $order->payment_method === 'Ueberweisung' ? 'Überweisung' : $order->payment_method;
+        $paymentLine = $order->payment_status === 'Bezahlt' ? "Zahlung: {$paymentMethod} – bezahlt" : "Zahlungsart: {$paymentMethod}";
+
         try {
             $summary = "Vielen Dank für deine Bestellung #{$orderId} bei Dein Naturladen.\n\n"
-                ."Gesamt: ".number_format($totals['total'], 2, ',', '.')." EUR\n"
-                ."Zahlungsart: {$validated['payment_method']}\n\n"
+                ."Gesamt: ".number_format((float) $order->total, 2, ',', '.')." EUR\n"
+                ."{$paymentLine}\n\n"
                 ."Wir melden uns mit den nächsten Schritten.";
 
             Mail::raw($summary, fn ($message) => $message
-                ->to($validated['email'])
+                ->to($order->email)
                 ->subject("Dein Naturladen – Bestellung #{$orderId}"));
 
-            if ($adminEmail = env('SHOP_ADMIN_EMAIL')) {
-                Mail::raw("Neue Bestellung #{$orderId} von {$validated['name']}.", fn ($message) => $message
+            if ($adminEmail = config('naturmarkt.admin_email')) {
+                $text = "Neue Bestellung #{$orderId} von {$order->customer_name}.\n{$paymentLine}"
+                    .($adminNote ? "\n\n{$adminNote}" : '');
+                Mail::raw($text, fn ($message) => $message
                     ->to($adminEmail)
                     ->subject("Neue Bestellung bei Dein Naturladen #{$orderId}"));
             }
@@ -538,18 +592,6 @@ class HomeController extends Controller
                 'error' => $exception->getMessage(),
             ]);
         }
-
-        session(['completed_order' => [
-            'id' => $orderId,
-            'total' => $totals['total'],
-            'email' => $validated['email'],
-            'payment_method' => $validated['payment_method'],
-        ]]);
-
-        return response()->json([
-            'redirect' => route('checkout.thank-you'),
-            'message' => "Danke! Deine Bestellung #{$orderId} wurde gespeichert.",
-        ]);
     }
 
     private function calculateOrderTotals(array $requestedCart, string $countryCode, ?string $couponCode): array

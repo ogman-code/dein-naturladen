@@ -60,6 +60,18 @@ Log in at `https://dein-naturladen.com/kunden/login` with these credentials. You
 - [ ] `https://dein-naturladen.com/robots.txt` and `/sitemap.xml` reachable
 - [ ] Optional (SSH): `php artisan naturmarkt:import-product-facts` imports ingredient details from the old shop
 
+## 7a. Card payments with Stripe
+The "Kreditkarte, Apple Pay, Google Pay" option appears at checkout only when **both** values are set in `.env`:
+1. In the Stripe Dashboard, go to **Developers → Webhooks → Add endpoint**:
+   - URL: `https://dein-naturladen.com/stripe/webhook`
+   - Events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`
+   - Copy the **signing secret** (`whsec_…`) to `STRIPE_WEBHOOK_SECRET`.
+2. Go to **Developers → API keys** and copy the **secret key** (`sk_live_…`, or `sk_test_…` for testing) to `STRIPE_SECRET`.
+3. Delete the files in `bootstrap/cache` (if any) so the new values take effect.
+
+Test first with test-mode keys and Stripe's test card `4242 4242 4242 4242`, then switch to live keys and a live webhook. Live and test mode have **separate** keys and webhook secrets.
+Customers pay on Stripe's hosted page. The order is marked **Bezahlt** and the confirmation email is sent once Stripe reports the payment. If the customer cancels, the order is cancelled and the reserved stock is released.
+
 ## 8. Optional: cron for daily backups
 In the host's cron settings, run every minute:
 `cd /path/to/naturmarkt && php artisan schedule:run`

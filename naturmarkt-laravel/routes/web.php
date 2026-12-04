@@ -84,6 +84,9 @@ Route::middleware('customer.auth')->group(function () {
 Route::post('/newsletter', [HomeController::class, 'newsletter'])->middleware('throttle:5,1')->name('newsletter');
 Route::post('/checkout', [HomeController::class, 'checkout'])->middleware('throttle:10,1')->name('checkout');
 Route::get('/danke', [HomeController::class, 'thankYou'])->name('checkout.thank-you');
+Route::get('/zahlung/erfolgreich', [\App\Http\Controllers\StripeController::class, 'success'])->name('stripe.success');
+Route::get('/zahlung/abgebrochen', [\App\Http\Controllers\StripeController::class, 'cancel'])->name('stripe.cancel');
+Route::post('/stripe/webhook', [\App\Http\Controllers\StripeController::class, 'webhook'])->middleware('throttle:120,1')->name('stripe.webhook');
 Route::get('/vertrag-widerrufen', [WithdrawalController::class, 'show'])->name('withdrawal.form');
 Route::post('/vertrag-widerrufen', [WithdrawalController::class, 'store'])->middleware('throttle:5,1')->name('withdrawal.submit');
 Route::get('/vertrag-widerrufen/eingegangen', [WithdrawalController::class, 'done'])->name('withdrawal.done');

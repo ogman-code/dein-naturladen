@@ -19,8 +19,17 @@
             <dl class="thank-you-summary">
                 <div><dt>Gesamtbetrag</dt><dd>{{ number_format((float) $order['total'], 2, ',', '.') }} €</dd></div>
                 <div><dt>Zahlungsart</dt><dd>{{ $order['payment_method'] === 'Ueberweisung' ? 'Überweisung' : $order['payment_method'] }}</dd></div>
-                <div><dt>Status</dt><dd>Bestellung erhalten</dd></div>
+                <div><dt>Status</dt><dd>
+                    @if($order['payment_method'] === 'Kreditkarte')
+                        {{ ($order['payment_status'] ?? null) === 'Bezahlt' ? 'Bezahlt' : 'Zahlung wird bestätigt' }}
+                    @else
+                        Bestellung erhalten
+                    @endif
+                </dd></div>
             </dl>
+            @if($order['payment_method'] === 'Kreditkarte' && ($order['payment_status'] ?? null) !== 'Bezahlt')
+                <p>Sobald Stripe uns die Zahlung bestätigt, bekommst du eine E-Mail. Das dauert meist nur wenige Sekunden.</p>
+            @endif
             @if($order['payment_method'] === 'Ueberweisung')
                 @php($bank = config('naturmarkt.payments.bank_transfer'))
                 @php($bankIsConfigured = filled($bank['account_holder']) && filled($bank['iban']))

@@ -46,6 +46,9 @@
 
             <div class="checkout-layout">
                 <form class="checkout-form-panel" id="checkout-form">
+                    @if(session('payment_notice'))
+                        <p class="checkout-notice" role="status">{{ session('payment_notice') }}</p>
+                    @endif
                     <div class="honeypot" aria-hidden="true"><label>Webseite<input name="company_website" type="text" tabindex="-1" autocomplete="off"></label></div>
                     <div class="form-section">
                         <span class="payment-title">Kontakt</span>
@@ -110,7 +113,7 @@
                         <label class="payment-option">
                             <input type="radio" name="payment_method" value="Kreditkarte">
                             <span class="payment-icon visa-icon" aria-hidden="true">VISA</span>
-                            <span>Kreditkarte</span>
+                            <span>Kreditkarte, Apple Pay, Google Pay<small>Sichere Zahlung über Stripe</small></span>
                         </label>
                         @endif
                         <label class="payment-option">
