@@ -25,3 +25,4 @@ Thumbs.db
 
 # Release builds
 /release/
+__pycache__/
