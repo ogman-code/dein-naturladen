@@ -566,31 +566,27 @@ class HomeController extends Controller
             return;
         }
 
-        $paymentMethod = $order->payment_method === 'Ueberweisung' ? 'Überweisung' : $order->payment_method;
-        $paymentLine = $order->payment_status === 'Bezahlt' ? "Zahlung: {$paymentMethod} – bezahlt" : "Zahlungsart: {$paymentMethod}";
-
-        try {
-            $summary = "Vielen Dank für deine Bestellung #{$orderId} bei Dein Naturladen.\n\n"
-                ."Gesamt: ".number_format((float) $order->total, 2, ',', '.')." EUR\n"
-                ."{$paymentLine}\n\n"
-                ."Wir melden uns mit den nächsten Schritten.";
-
-            Mail::raw($summary, fn ($message) => $message
-                ->to($order->email)
-                ->subject("Dein Naturladen – Bestellung #{$orderId}"));
-
-            if ($adminEmail = config('naturmarkt.admin_email')) {
-                $text = "Neue Bestellung #{$orderId} von {$order->customer_name}.\n{$paymentLine}"
-                    .($adminNote ? "\n\n{$adminNote}" : '');
-                Mail::raw($text, fn ($message) => $message
-                    ->to($adminEmail)
-                    ->subject("Neue Bestellung bei Dein Naturladen #{$orderId}"));
+        $data = ['order' => $order, 'items' => json_decode($order->cart, true) ?: [], 'adminNote' => $adminNote];
+        $send = function (string $to, string $subject, bool $admin, ?string $replyTo = null) use ($data, $orderId) {
+            try {
+                Mail::send('emails.order-confirmation', $data + ['admin' => $admin], function ($message) use ($to, $subject, $replyTo) {
+                    $message->to($to)->subject($subject);
+                    if ($replyTo) {
+                        $message->replyTo($replyTo);
+                    }
+                });
+            } catch (\Throwable $exception) {
+                Log::warning('Bestell-E-Mail konnte nicht versendet werden.', [
+                    'order_id' => $orderId,
+                    'to' => $admin ? 'admin' : 'kunde',
+                    'error' => $exception->getMessage(),
+                ]);
             }
-        } catch (\Throwable $exception) {
-            Log::warning('Bestell-E-Mail konnte nicht versendet werden.', [
-                'order_id' => $orderId,
-                'error' => $exception->getMessage(),
-            ]);
+        };
+
+        $send($order->email, "Deine Bestellung #{$orderId} bei Dein Naturladen", false);
+        if ($adminEmail = config('naturmarkt.admin_email')) {
+            $send($adminEmail, "Neue Bestellung #{$orderId} – ".number_format((float) $order->total, 2, ',', '.').' €', true, $order->email);
         }
     }
 
